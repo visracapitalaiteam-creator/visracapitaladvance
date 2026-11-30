@@ -2336,6 +2336,8 @@ html.is-menu-open .to-top { opacity: 0; pointer-events: none; }
   letter-spacing: 0.01em;
 }
 .vera-fab:active { transform: scale(0.95); }
+/* steps aside while something you need is underneath (see script.js) */
+.vera-fab.is-away, .vera-fab.is-away:hover { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px) scale(0.9); animation: none; }
 .vera-fab.is-hint { animation: vera-nudge 1s var(--ease) 2; }
 @media (hover: hover) {
   .vera-fab:hover { transform: translateY(-3px) scale(1.05); }
@@ -2452,8 +2454,6 @@ html.is-menu-open .vera-fab, html.is-menu-open .vera { opacity: 0; pointer-event
   [dir="rtl"] .vera-fab { left: auto; right: max(0.75rem, env(safe-area-inset-right)); }
   .vera-fab__orb::before { inset: -4px; }
   .vera-fab__label { font-size: 0.66rem; bottom: 2px; padding: 0.18rem 0.42rem; }
-  /* steps aside while something you need is underneath (see script.js) */
-  .vera-fab.is-away { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px) scale(0.9); animation: none; }
   .vera {
     left: 0.75rem; right: 0.75rem; width: auto;
     bottom: calc(62px + max(0.9rem, env(safe-area-inset-bottom)) + 12px);

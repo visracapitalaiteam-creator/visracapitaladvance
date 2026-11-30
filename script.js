@@ -1218,14 +1218,14 @@
       if (e.key === "Escape" && veraRoot.classList.contains("is-open")) { close(); fab.focus(); }
     });
 
-    // Phones: step aside while a button, form, or link you need is underneath her.
-    const phone = window.matchMedia("(max-width: 760px)");
-    const needed = [...document.querySelectorAll(".hero__actions, .contact__formwrap, .contact a, .site-footer")];
+    // Any screen size: step aside while the opening text, a form, or a link you need is
+    // underneath her. Wide screens have room beside the page, so she simply stays put.
+    const needed = [...document.querySelectorAll(".hero__copy, .contact__formwrap, .contact a, .site-footer .wrap")];
     let checking = false;
     const makeWay = () => {
       checking = false;
       let away = false;
-      if (phone.matches && !veraRoot.classList.contains("is-open")) {
+      if (!veraRoot.classList.contains("is-open")) {
         // where she rests, worked out from the layout so her own animation never affects it
         const w = fab.offsetWidth, h = fab.offsetHeight, x = fab.offsetLeft, y = fab.offsetTop, gap = 6;
         away = needed.some((el) => {
