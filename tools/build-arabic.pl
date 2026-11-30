@@ -30,8 +30,8 @@ my @pairs = (
   ['<link rel="canonical" href="https://visracapitalaiteam-creator.github.io/visracapitaladvance/" />',
    '<link rel="canonical" href="https://visracapitalaiteam-creator.github.io/visracapitaladvance/ar.html" />'],
   ['Visra Capital Group — Private capital, guided by intelligence.', 'فيسرا كابيتال غروب — رأس مال خاص، يقوده الذكاء.'],
-  ['family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap',
-   'family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap'],
+  ['assets/fonts/cormorant-latin.woff2', 'assets/fonts/amiri-400-arabic.woff2'],
+  ['assets/fonts/inter-latin.woff2', 'assets/fonts/plex-400-arabic.woff2'],
 
   # ---------- header ----------
   ['Skip to content', 'تخطَّ إلى المحتوى'],
