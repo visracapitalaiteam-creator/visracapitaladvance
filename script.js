@@ -1218,8 +1218,32 @@
       if (e.key === "Escape" && veraRoot.classList.contains("is-open")) { close(); fab.focus(); }
     });
 
+    // Phones: step aside while a button, form, or link you need is underneath her.
+    const phone = window.matchMedia("(max-width: 760px)");
+    const needed = [...document.querySelectorAll(".hero__actions, .contact__formwrap, .contact a, .site-footer")];
+    let checking = false;
+    const makeWay = () => {
+      checking = false;
+      let away = false;
+      if (phone.matches && !veraRoot.classList.contains("is-open")) {
+        // where she rests, worked out from the layout so her own animation never affects it
+        const w = fab.offsetWidth, h = fab.offsetHeight, x = fab.offsetLeft, y = fab.offsetTop, gap = 6;
+        away = needed.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.left < x + w + gap && r.right > x - gap && r.top < y + h + gap && r.bottom > y - gap;
+        });
+      }
+      fab.classList.toggle("is-away", away);
+    };
+    const askWay = () => { if (!checking) { checking = true; requestAnimationFrame(makeWay); } };
+    window.addEventListener("scroll", askWay, { passive: true });
+    window.addEventListener("resize", askWay, { passive: true });
+    window.addEventListener("load", askWay);
+    makeWay();
+
     // one gentle nudge per page view if she's left unopened (nothing is saved)
     setTimeout(() => {
+      askWay();   // the opening animation has settled by now
       if (!veraRoot.classList.contains("is-open")) {
         fab.classList.add("is-hint");
         setTimeout(() => fab.classList.remove("is-hint"), 6000);
