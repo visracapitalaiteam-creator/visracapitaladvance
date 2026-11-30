@@ -16,6 +16,7 @@ for my $file (glob('*.html')) {
   my $before = $html;
   $html =~ s/(href="styles\.css)(\?v=\d+)?"/$1?v=$v"/g;
   $html =~ s/(src="script\.js)(\?v=\d+)?"/$1?v=$v"/g;
+  $html =~ s/(src="frame-guard\.js)(\?v=\d+)?"/$1?v=$v"/g;
   next if $html eq $before;
   open(my $out, '>:raw', $file) or die "$file: $!";
   print $out $html; close $out;

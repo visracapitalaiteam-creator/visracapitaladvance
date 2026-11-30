@@ -9,6 +9,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path $Root).Path
+$rootDir = $Root.TrimEnd('\') + '\'   # with the separator, so a sibling like "Visra web2" never matches
 
 $mime = @{
   '.html'='text/html; charset=utf-8'; '.htm'='text/html; charset=utf-8';
@@ -37,7 +38,10 @@ try {
       $full = [System.IO.Path]::GetFullPath((Join-Path $Root $rel))
       if ((Test-Path $full -PathType Container)) { $full = Join-Path $full 'index.html' }
 
-      if (-not $full.StartsWith($Root, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $full -PathType Leaf)) {
+      $inside = $full.StartsWith($rootDir, [StringComparison]::OrdinalIgnoreCase)
+      # never hand out dot-folders such as .git or .claude, nor odd names (streams, trailing dots)
+      $safe = $inside -and ($full.Substring($rootDir.Length) -notmatch '(^|\\)\.|:|[. ](\\|$)|~')
+      if (-not $safe -or -not (Test-Path $full -PathType Leaf)) {
         $res.StatusCode = 404
         $bytes = [Text.Encoding]::UTF8.GetBytes("404 Not Found: $rel")
         $res.ContentType = 'text/plain; charset=utf-8'
