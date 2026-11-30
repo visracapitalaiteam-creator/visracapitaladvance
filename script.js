@@ -874,6 +874,37 @@
     document.querySelectorAll(".tenet, .step").forEach((el) => band.observe(el));
   }
 
+  /* ---------- questions: answers glide open and shut ---------- */
+  // The <details> element still does the work (keyboard, screen readers, no-script);
+  // this only eases its height between the closed and open sizes.
+  if (!prefersReduced && typeof Element.prototype.animate === "function") {
+    document.querySelectorAll(".faq__item").forEach((item) => {
+      const summary = item.querySelector("summary");
+      if (!summary) return;
+      let anim = null, timer = 0, closing = false;
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
+        const from = item.offsetHeight;            // wherever it is now, even mid-glide
+        clearTimeout(timer);
+        if (anim) anim.cancel();
+        closing = item.open && !closing;
+        item.open = true;                          // kept open while gliding shut, so the text stays visible
+        item.classList.toggle("is-closing", closing);
+        const border = item.offsetHeight - item.clientHeight;
+        const to = closing ? summary.offsetHeight + border : item.offsetHeight;
+        item.style.overflow = "hidden";
+        anim = item.animate({ height: [`${from}px`, `${to}px`] }, { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+        timer = setTimeout(() => {
+          anim.cancel(); anim = null;
+          if (closing) item.open = false;
+          closing = false;
+          item.classList.remove("is-closing");
+          item.style.overflow = "";
+        }, 420);
+      });
+    });
+  }
+
   /* ---------- touch: a gold light under the finger ---------- */
   document.querySelectorAll(".spot").forEach((el) => {
     let timer = 0;
