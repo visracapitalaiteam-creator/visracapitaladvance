@@ -932,11 +932,8 @@ button, input, textarea, select { font: inherit; }
 .market__tag::before {
   content: ""; width: 6px; height: 6px; border-radius: 50%;
   background: var(--gold-lt); box-shadow: 0 0 8px var(--gold-lt);
-  animation: market-blink 2.4s ease-in-out infinite;
 }
-@keyframes market-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 [dir="rtl"] .market__tag { left: auto; right: 0.9rem; }
-@media (prefers-reduced-motion: reduce) { .market__tag::before { animation: none; } }
 
 /* Signal → Risk → Allocation → Oversight, lit in sequence as you scroll.
    JS measures the nodes, sizes the rail between the first and last, and
@@ -2504,3 +2501,17 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
    (JS toggles .is-off on the hero and the contact section) */
 .hero.is-off .medallion__shine,
 .contact.is-off .contact__formwrap::before { animation-play-state: paused; }
+
+/* animation order for the map arcs and skyline windows (kept out of style="" so the
+   security policy can refuse all inline styles) */
+[data-i="0"] { --i: 0; }
+[data-i="1"] { --i: 1; }
+[data-i="2"] { --i: 2; }
+[data-i="3"] { --i: 3; }
+[data-i="4"] { --i: 4; }
+[data-i="5"] { --i: 5; }
+[data-i="6"] { --i: 6; }
+[data-i="7"] { --i: 7; }
+[data-i="8"] { --i: 8; }
+[data-i="9"] { --i: 9; }
+[data-i="10"] { --i: 10; }

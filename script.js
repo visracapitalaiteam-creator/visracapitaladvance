@@ -4,11 +4,8 @@
 (function () {
   "use strict";
 
-  /* ---------- never run inside another site's frame (anti-clickjacking) ---------- */
-  if (window.top !== window.self) {
-    try { window.top.location.replace(window.location.href); }
-    catch (e) { document.documentElement.style.display = "none"; return; }
-  }
+  /* ---------- never run inside another site's frame (frame-guard.js hides the page) ---------- */
+  if (window.top !== window.self) return;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -298,7 +295,7 @@
     });
   }
 
-  /* ---------- intelligence: decorative live market chart (for looks only) ----------
+  /* ---------- intelligence: decorative market chart (for looks only) ----------
      Rising 3D gold towers linked by a glowing line, no numbers or axes —
      a markets motif, not real data. Paused off-screen / hidden; static if reduced. */
   const chart = document.querySelector(".market .chart");
@@ -1221,18 +1218,13 @@
       if (e.key === "Escape" && veraRoot.classList.contains("is-open")) { close(); fab.focus(); }
     });
 
-    // one gentle nudge per visit if she's left unopened
-    try {
-      if (!sessionStorage.getItem("vera-hint")) {
-        sessionStorage.setItem("vera-hint", "1");
-        setTimeout(() => {
-          if (!veraRoot.classList.contains("is-open")) {
-            fab.classList.add("is-hint");
-            setTimeout(() => fab.classList.remove("is-hint"), 6000);
-          }
-        }, 3600);
+    // one gentle nudge per page view if she's left unopened (nothing is saved)
+    setTimeout(() => {
+      if (!veraRoot.classList.contains("is-open")) {
+        fab.classList.add("is-hint");
+        setTimeout(() => fab.classList.remove("is-hint"), 6000);
       }
-    } catch (e) { /* private mode: no nudge, no harm */ }
+    }, 3600);
   }
 
   /* ---------- shared scroll / resize loop ---------- */
