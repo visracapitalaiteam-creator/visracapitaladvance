@@ -47,6 +47,18 @@ my @pairs = (
   ['>Request access</a>', '>اطلب التواصل</a>'],
   ['<span>Request access</span>', '<span>اطلب التواصل</span>'],
 
+  # ---------- section guide ----------
+  ['aria-label="Sections"', 'aria-label="الأقسام"'],
+  ['aria-label="Jump to a section"', 'aria-label="الانتقال إلى قسم"'],
+  ['<span class="secnav__label">Approach</span>', '<span class="secnav__label">نهجنا</span>'],
+  ['<span class="secnav__label">Services</span>', '<span class="secnav__label">خدماتنا</span>'],
+  ['<span class="secnav__label">Intelligence</span>', '<span class="secnav__label">الذكاء</span>'],
+  ['<span class="secnav__label">Markets</span>', '<span class="secnav__label">الأسواق</span>'],
+  ['<span class="secnav__label">Portfolio</span>', '<span class="secnav__label">المحفظة</span>'],
+  ['<span class="secnav__label">How we work</span>', '<span class="secnav__label">كيف نعمل</span>'],
+  ['<span class="secnav__label">Questions</span>', '<span class="secnav__label">أسئلة شائعة</span>'],
+  ['<span class="secnav__label">Contact</span>', '<span class="secnav__label">تواصل معنا</span>'],
+
   # ---------- client conveniences ----------
   ['aria-label="Quick actions"', 'aria-label="إجراءات سريعة"'],
   ['<span>Copy email</span>', '<span>نسخ البريد الإلكتروني</span>'],

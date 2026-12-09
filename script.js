@@ -1023,6 +1023,40 @@
     updateFloat();
   }
 
+  /* ---------- section guide ---------- */
+  // Large screens: a column of dots down the side, the current section lit.
+  // Smaller screens: a small button above "back to top" that opens the same list.
+  // It appears once the opening screen has scrolled away.
+  const secnav = document.querySelector(".secnav");
+  if (secnav) {
+    const secToggle = secnav.querySelector(".secnav__toggle");
+    const secLinks = [...secnav.querySelectorAll('a[href^="#"]')];
+    const setGuide = (open) => {
+      secnav.classList.toggle("is-open", open);
+      if (secToggle) secToggle.setAttribute("aria-expanded", String(open));
+    };
+    if (secToggle) secToggle.addEventListener("click", () => setGuide(!secnav.classList.contains("is-open")));
+    secLinks.forEach((a) => a.addEventListener("click", () => setGuide(false)));
+    document.addEventListener("click", (e) => { if (secnav.classList.contains("is-open") && !e.target.closest(".secnav")) setGuide(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && secnav.classList.contains("is-open")) { setGuide(false); if (secToggle) secToggle.focus(); }
+    });
+    let guideWaiting = false;
+    const updateGuide = () => {
+      guideWaiting = false;
+      const on = hero ? hero.getBoundingClientRect().bottom < 80 : true;
+      secnav.classList.toggle("is-on", on);
+      if (!on && secnav.classList.contains("is-open")) setGuide(false);
+      secLinks.forEach((a) => {
+        if (a.getAttribute("href") === "#" + currentId) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", () => { if (!guideWaiting) { guideWaiting = true; requestAnimationFrame(updateGuide); } }, { passive: true });
+    window.addEventListener("resize", () => { setGuide(false); updateGuide(); });
+    updateGuide();
+  }
+
   /* ---------- Vera: guided concierge ----------
      A scripted concierge — no server, no keys, nothing stored. Her answers are
      drawn from the content already on this page, and every path leads gently to

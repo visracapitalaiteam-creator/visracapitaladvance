@@ -2586,6 +2586,85 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
 }
 ::view-transition { background: #09090b; }   /* never a flash of white underneath */
 
+/* =========================================================
+   Section guide — jump to any part of the page
+   ========================================================= */
+.secnav { position: fixed; z-index: 89; }
+.secnav__list { list-style: none; margin: 0; padding: 0; }
+.secnav a { display: flex; align-items: center; color: var(--muted); -webkit-tap-highlight-color: transparent; }
+.secnav a > i { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); transition: background 0.25s, box-shadow 0.25s, transform 0.3s var(--ease); }
+.secnav a:hover > i { background: var(--gold); }
+.secnav a[aria-current] { color: var(--gold-lt); }
+.secnav a[aria-current] > i { background: var(--gold-lt); box-shadow: 0 0 10px var(--gold-lt); transform: scale(1.35); }
+html.is-menu-open .secnav { opacity: 0 !important; visibility: hidden !important; }
+
+/* large screens: dots down the side; the names appear while you point at them */
+@media (min-width: 1101px) {
+  .secnav {
+    right: max(1.1rem, env(safe-area-inset-right)); top: 50%;
+    opacity: 0; visibility: hidden; transform: translate(12px, -50%);
+    transition: opacity 0.4s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.4s;
+  }
+  [dir="rtl"] .secnav { right: auto; left: max(1.1rem, env(safe-area-inset-left)); transform: translate(-12px, -50%); }
+  .secnav.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
+  .secnav__toggle { display: none; }
+  .secnav__list { display: grid; }
+  /* each link is only as big as its dot, so nothing invisible sits over the page */
+  .secnav a { position: relative; justify-content: center; width: 28px; height: 30px; }
+  .secnav__label {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.28rem 0.65rem; border-radius: 100px;
+    background: rgba(13, 13, 16, 0.88); border: 1px solid var(--line);
+    position: absolute; right: calc(100% + 0.35rem); top: 50%;
+    opacity: 0; transform: translate(6px, -50%); pointer-events: none;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  [dir="rtl"] .secnav__label { right: auto; left: calc(100% + 0.35rem); letter-spacing: 0; font-size: 0.82rem; transform: translate(-6px, -50%); }
+  .secnav:hover .secnav__label, .secnav a:focus-visible .secnav__label { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* smaller screens: a round button above "back to top", opening a short list */
+@media (max-width: 1100px) {
+  .secnav {
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 58px);
+    opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.35s;
+  }
+  [dir="rtl"] .secnav { right: auto; left: max(1.25rem, env(safe-area-inset-left)); }
+  .secnav.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .secnav__toggle {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+    background: rgba(13, 13, 16, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid var(--line-2); color: var(--gold-lt);
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.8);
+    -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+  }
+  .secnav.is-open .secnav__toggle { border-color: var(--gold); background: rgba(201, 162, 90, 0.14); }
+  .secnav__list {
+    position: absolute; right: 0; bottom: calc(100% + 10px);
+    min-width: 13.5rem; padding: 0.4rem; border-radius: 16px;
+    background: rgba(16, 16, 20, 0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--line-2); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+    max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); overflow-y: auto; overscroll-behavior: contain;
+    opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.98); transform-origin: bottom right;
+    transition: opacity 0.25s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.25s;
+  }
+  [dir="rtl"] .secnav__list { right: auto; left: 0; transform-origin: bottom left; }
+  .secnav.is-open .secnav__list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .secnav a { flex-direction: row-reverse; justify-content: flex-end; gap: 0.8rem; min-height: 44px; padding: 0 0.8rem; border-radius: 10px; color: var(--text); font-size: 0.95rem; }
+  .secnav a[aria-current] { color: var(--gold-lt); background: rgba(201, 162, 90, 0.08); }
+}
+@media (max-width: 760px) {
+  .secnav { right: max(0.9rem, env(safe-area-inset-right)); bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 56px); }
+  [dir="rtl"] .secnav { right: auto; left: max(0.9rem, env(safe-area-inset-left)); }
+  .secnav__toggle { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .secnav, .secnav__list, .secnav__label, .secnav a > i { transition: none; }
+}
+@media print { .secnav { display: none !important; } }
+
 /* animation order for the map arcs and skyline windows (kept out of style="" so the
    security policy can refuse all inline styles) */
 [data-i="0"] { --i: 0; }
