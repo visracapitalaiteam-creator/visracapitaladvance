@@ -207,10 +207,10 @@
       w = r.width; h = r.height;
       net.width = Math.round(w * dpr); net.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, (w * h) / 10500));
+      const n = Math.round(Math.min(80, (w * h) / 15000));
       pts = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+        vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.12,
         ox: 0, oy: 0, r: Math.random() * 1.2 + 0.6,
       }));
     };
@@ -237,14 +237,14 @@
           const b = pts[j], dx = ax - (b.x + b.ox), dy = ay - (b.y + b.oy);
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK * LINK) {
-            ctx.strokeStyle = `rgba(201, 162, 90, ${(1 - Math.sqrt(d2) / LINK) * 0.34})`;
+            ctx.strokeStyle = `rgba(201, 162, 90, ${(1 - Math.sqrt(d2) / LINK) * 0.24})`;
             ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(b.x + b.ox, b.y + b.oy); ctx.stroke();
           }
         }
         if (mouse.on) {
           const d = Math.hypot(mouse.x - ax, mouse.y - ay);
           if (d < PULL) {
-            ctx.strokeStyle = `rgba(232, 206, 143, ${(1 - d / PULL) * 0.45})`;
+            ctx.strokeStyle = `rgba(232, 206, 143, ${(1 - d / PULL) * 0.3})`;
             ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }
@@ -594,7 +594,7 @@
       const big = card.classList.contains("service");
       // tenets and steps are open text, not solid cards, tilt them more gently
       const soft = card.classList.contains("tenet") || card.classList.contains("step");
-      const max = big ? 5 : soft ? 3.5 : 7, lift = big ? -6 : soft ? -3 : -4;
+      const max = big ? 1.6 : soft ? 1 : 2.2, lift = big ? -4 : soft ? -2 : -3;   // a gentle lean, not a tilt
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const px = clamp(((e.clientX - r.left) / r.width) * 2 - 1);

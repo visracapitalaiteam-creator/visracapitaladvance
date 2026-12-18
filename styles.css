@@ -2676,3 +2676,54 @@ html.is-menu-open .secnav { opacity: 0 !important; visibility: hidden !important
 [data-i="8"] { --i: 8; }
 [data-i="9"] { --i: 9; }
 [data-i="10"] { --i: 10; }
+
+/* =========================================================
+   Calm finish: less motion at once, softer gold, more air,
+   lighter type. Everything above stays; this only tempers it.
+   ========================================================= */
+
+/* ---- motion: the shine on the gold buttons passes once, not every few seconds */
+.btn--primary::before, .nav__cta::before, .float-cta::before { animation-iteration-count: 1 !important; }
+.marquee__track { animation-duration: 64s; }
+.marquee { opacity: 0.75; }
+.ring--scan { animation-duration: 30s; }
+.ring--scan2 { animation-duration: 44s; }
+.medallion:not(.is-tracking) .medallion__shine { animation-duration: 12s; }
+.reach.is-visible .reach__pulse { animation-duration: 4.6s; }
+.contact__formwrap::before { animation-duration: 14s; }
+.skyline__lights rect { animation-duration: 7s; }
+@keyframes sky-twinkle { 0%, 100% { opacity: 0.14; } 45% { opacity: 0.5; } }
+.vera-fab__orb::after { animation-duration: 7s; }
+.vera-fab__spark { animation-duration: 6s; }
+
+/* ---- gold: kept for the words that matter and the main button */
+.hero__glow { opacity: 0.65; }
+.btn--primary { box-shadow: 0 8px 24px -14px rgba(201, 162, 90, 0.45); }
+.btn--primary:hover { box-shadow: 0 12px 30px -14px rgba(201, 162, 90, 0.55); }
+.nav__glider { box-shadow: none; }
+.nav__menu a.is-active::after { box-shadow: none; }
+.hero__trust span:nth-child(even) { color: var(--muted-2); }
+main > .sep.is-in { opacity: 0.4; }
+.ornament { opacity: 0.6; }
+
+/* ---- air: more room between sections and narrower paragraphs */
+.approach, .services, .intel, .markets, .portfolio, .process, .faq { padding-block: clamp(5.5rem, 11vw, 9.5rem); }
+.contact { padding-top: clamp(5.5rem, 11vw, 9.5rem); }
+.section-head { margin-bottom: clamp(3.25rem, 6vw, 5rem); }
+.section-intro { max-width: 52ch; line-height: 1.75; }
+.hero__lead { max-width: 46ch; line-height: 1.75; }
+.service__desc, .tenet__desc, .focus-card__desc, .step__desc, .stage__card p, .faq__item p { line-height: 1.75; }
+
+/* ---- type: lighter, slightly larger headings and quieter small capitals */
+.hero__title { font-weight: 400; font-size: clamp(3rem, 6.8vw, 5.6rem); letter-spacing: -0.005em; }
+.hero__title em { font-weight: 400; }
+.section-title { font-weight: 400; font-size: clamp(2.2rem, 4.8vw, 3.7rem); letter-spacing: -0.002em; }
+.approach .section-title { font-weight: 400; }
+.tenet__title, .service__title, .stage__card h3, .focus-card__title, .step__title, .faq__item summary, .doc h2 { font-weight: 500; }
+.eyebrow, .manifesto__sign { letter-spacing: 0.22em; font-size: 0.7rem; }
+.hero__trust { letter-spacing: 0.12em; }
+.marquee__track span:not(.marquee__dot) { letter-spacing: 0.16em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track, .skyline__lights rect { animation: none; }
+}
