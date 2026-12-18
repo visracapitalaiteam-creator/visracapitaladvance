@@ -1,6 +1,6 @@
 /* =========================================================
-   Visra Capital Group — landing page
-   Palette: "Midnight Gold" — near-black ground · warm ivory · gold
+   Visra Capital Group, landing page
+   Palette: "Midnight Gold", near-black ground · warm ivory · gold
    Type: Cormorant Garamond (display serif) · Inter (body / labels)
    ========================================================= */
 
@@ -79,7 +79,7 @@
 
   --text:      #f3efe6;   /* primary text on dark */
   --muted:     #a49d8e;   /* secondary text */
-  --muted-2:   #857f70;   /* faint text / legal — kept above WCAG AA (4.5:1 on --bg) */
+  --muted-2:   #857f70;   /* faint text / legal, kept above WCAG AA (4.5:1 on --bg) */
 
   --gold:      #c9a25a;   /* primary gold */
   --gold-lt:   #e8ce8f;   /* gold highlight */
@@ -124,7 +124,7 @@ body {
 /* iOS Safari ignores overflow-x on body alone; clip on the root too */
 html { overflow-x: clip; }
 
-/* Film grain — a static, barely-there texture so the black reads as paper, not screen. */
+/* Film grain, a static, barely-there texture so the black reads as paper, not screen. */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 250; pointer-events: none;
   opacity: 0.055;
@@ -567,9 +567,7 @@ button, input, textarea, select { font: inherit; }
   animation: emblem-in 1.3s var(--ease) 0.62s both, float 7s ease-in-out 1.9s infinite;
 }
 
-/* The monogram sits flat and crisp. An earlier version extruded it into a thick,
-   spinning 3D slab, which read as chunky and toy-like; the mark is a flat design
-   and looks best shown that way, with only light moving across it. */
+/* The monogram sits flat and crisp, with only light moving across it. */
 .coin { position: relative; }
 .coin > img { display: block; width: 100%; height: auto; }
 .medallion__logo { width: 100%; height: auto; filter: drop-shadow(0 0 16px rgba(232, 206, 143, 0.32)) drop-shadow(0 10px 26px rgba(201, 162, 90, 0.4)); }
@@ -671,7 +669,7 @@ button, input, textarea, select { font: inherit; }
 .approach .section-head.reveal .line:nth-child(2) > span { transition-delay: 0.14s; }
 .approach .section-head.is-visible .line > span { transform: none; }
 
-/* Intro beside a fine gold rule, key line in gold. Upright body type —
+/* Intro beside a fine gold rule, key line in gold. Upright body type -
    serif italic at paragraph size was hard to read on the dark ground. */
 .approach .section-intro {
   position: relative;
@@ -816,7 +814,7 @@ button, input, textarea, select { font: inherit; }
   color: var(--text);
 }
 
-/* 3D globe — JS swaps it in for the flat map (which stays as the no-JS fallback). */
+/* 3D globe, JS swaps it in for the flat map (which stays as the no-JS fallback). */
 .reach__globe { display: none; }
 .reach.has-globe {
   display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -849,7 +847,7 @@ button, input, textarea, select { font: inherit; }
   align-items: stretch;   /* both cards share the same height */
 }
 
-/* Private Equity card — execution / trading subsection */
+/* Private Equity card, execution / trading subsection */
 .service__sub { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .service__sublabel {
   display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em;
@@ -858,7 +856,7 @@ button, input, textarea, select { font: inherit; }
 .service__sub .service__list { margin-top: 0; }
 
 /* Stack the two service cards until the viewport is wide enough that every
-   description and bullet fits on a single, matching line in both columns —
+   description and bullet fits on a single, matching line in both columns -
    so the two cards always line up row-for-row and stay equal height. */
 @media (max-width: 1100px) {
   .service-grid { grid-template-columns: 1fr; }
@@ -1083,7 +1081,7 @@ button, input, textarea, select { font: inherit; }
 @keyframes drift { to { transform: translateX(-1200px); } }
 .pipeline.is-vertical .pipeline__wave { display: none; }
 
-/* Live states — only once JS has taken over */
+/* Live states, only once JS has taken over */
 .pipeline.is-live .stage__card { opacity: 0.4; transform: translateY(10px); }
 .pipeline.is-live .stage.is-lit .stage__card { opacity: 1; transform: none; }
 .stage.is-lit .stage__node {
@@ -1213,7 +1211,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 /* =========================================================
-   HOW WE WORK — four steps on a connecting line
+   HOW WE WORK, four steps on a connecting line
    ========================================================= */
 .process {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
@@ -1257,7 +1255,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 /* =========================================================
-   FAQ — native <details>, so it works without JavaScript
+   FAQ, native <details>, so it works without JavaScript
    ========================================================= */
 .faq {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
@@ -1307,7 +1305,7 @@ button, input, textarea, select { font: inherit; }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* =========================================================
-   MANIFESTO — words brighten one by one as you scroll
+   MANIFESTO, words brighten one by one as you scroll
    ========================================================= */
 .manifesto {
   position: relative;
@@ -1619,7 +1617,7 @@ button, input, textarea, select { font: inherit; }
 .reveal[data-delay="2"] { transition-delay: 0.16s; }
 .reveal[data-delay="3"] { transition-delay: 0.24s; }
 
-/* Hero entrance — pure CSS so it's never blank/flashing on load.
+/* Hero entrance, pure CSS so it's never blank/flashing on load.
    `both` fill applies the from-state (opacity 0) at first paint. */
 @media (prefers-reduced-motion: no-preference) {
   .hero__copy   { animation: heroIn 0.9s var(--ease) 0.05s both; }
@@ -1763,7 +1761,7 @@ button, input, textarea, select { font: inherit; }
   .social:active, .nav__menu a:active, .contact__details a:active { color: var(--gold-lt); }
   .nav__cta:active { background: rgba(201, 162, 90, 0.12); }
 
-  /* A tap leaves :hover "stuck" on touch screens — keep cards from staying
+  /* A tap leaves :hover "stuck" on touch screens, keep cards from staying
      lifted / lit after the finger has moved on. */
   .service:hover, .focus-card:hover { transform: none; box-shadow: none; }
   .btn--primary:hover, .btn--ghost:hover, .social:hover { transform: none; }
@@ -2116,7 +2114,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 /* =========================================================
-   CLIENT CONVENIENCES — quick actions, local time, back to top, toast
+   CLIENT CONVENIENCES, quick actions, local time, back to top, toast
    ========================================================= */
 .contact__details li { flex-wrap: wrap; }
 .contact__time {
@@ -2184,7 +2182,7 @@ html.is-menu-open .to-top { opacity: 0; pointer-events: none; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* =========================================================
-   PRINT / SAVE AS PDF — a clean, ink-friendly overview on white
+   PRINT / SAVE AS PDF, a clean, ink-friendly overview on white
    ========================================================= */
 @media print {
   @page { margin: 16mm 14mm; }
@@ -2272,7 +2270,7 @@ html.is-menu-open .to-top { opacity: 0; pointer-events: none; }
 }
 
 /* =========================================================
-   VERA — guided concierge (floating avatar + panel)
+   VERA, guided concierge (floating avatar + panel)
    ========================================================= */
 .vera-root { position: static; }
 .vera-root[hidden] { display: none; }
@@ -2472,7 +2470,7 @@ html.is-menu-open .vera-fab, html.is-menu-open .vera { opacity: 0; pointer-event
 }
 
 /* =========================================================
-   Eye-catching touches — main-CTA shine + section dividers
+   Eye-catching touches, main-CTA shine + section dividers
    ========================================================= */
 /* The main gold buttons catch the light periodically, echoing the header CTA */
 .btn--primary {
@@ -2524,7 +2522,7 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
 .form__note a:hover { color: var(--gold); }
 
 /* =========================================================
-   Background finish — soft vignette + fine film grain
+   Background finish, soft vignette + fine film grain
    ========================================================= */
 .bg-fx {
   position: fixed; inset: 0; pointer-events: none; z-index: 2;
@@ -2550,7 +2548,7 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
 .manifesto > .wrap { position: relative; z-index: 1; }
 
 /* =========================================================
-   Markets — standalone section with the full 3D chart
+   Markets, standalone section with the full 3D chart
    ========================================================= */
 .markets {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
@@ -2578,7 +2576,7 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
 @media (max-width: 359px) { .float-cta { padding: 0.85rem 0.95rem; gap: 0.4rem; font-size: 0.9rem; } }
 
 /* =========================================================
-   Moving between pages — a soft cross-fade (browsers without it simply change page)
+   Moving between pages, a soft cross-fade (browsers without it simply change page)
    ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -2587,7 +2585,7 @@ main > .sep.is-in { transform: scaleX(1); opacity: 0.75; }
 ::view-transition { background: #09090b; }   /* never a flash of white underneath */
 
 /* =========================================================
-   Section guide — jump to any part of the page
+   Section guide, jump to any part of the page
    ========================================================= */
 .secnav { position: fixed; z-index: 89; }
 .secnav__list { list-style: none; margin: 0; padding: 0; }

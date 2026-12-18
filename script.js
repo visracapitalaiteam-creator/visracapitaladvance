@@ -1,5 +1,5 @@
 /* =========================================================
-   Visra Capital Group — interactions
+   Visra Capital Group, interactions
    ========================================================= */
 (function () {
   "use strict";
@@ -125,7 +125,7 @@
   }
 
   /* ---------- scroll reveal ---------- */
-  // NOTE: the hero is above the fold — it gets a pure-CSS entrance instead of
+  // NOTE: the hero is above the fold, it gets a pure-CSS entrance instead of
   // JS reveal, so it's never hidden on load (avoids the blank-hero flash).
   const revealTargets = [
     [".section-head", 0],
@@ -144,7 +144,7 @@
   toReveal.forEach((el) => el.classList.add("reveal"));
 
   // portfolio icons trace themselves in: normalise every stroke to length 1
-  // (plain selector list, not :is() — older iOS Safari throws on it, which would stop the reveal below)
+  // (plain selector list, not :is(), older iOS Safari throws on it, which would stop the reveal below)
   document.querySelectorAll(".focus-card__ico path, .focus-card__ico rect, .focus-card__ico circle")
     .forEach((s) => s.setAttribute("pathLength", "1"));
 
@@ -178,7 +178,7 @@
     const sepIO = new IntersectionObserver((entries, obs) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); obs.unobserve(e.target); } });
       // threshold 0 (not 1): a 1px line can anti-alias below full visibility on
-      // hi-DPI screens, so "fully visible" may never fire — "any part visible" always does
+      // hi-DPI screens, so "fully visible" may never fire, "any part visible" always does
     }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
     ["services", "intelligence", "portfolio", "process", "faq", "contact"].forEach((id) => {
       const sec = document.getElementById(id);
@@ -296,7 +296,7 @@
   }
 
   /* ---------- intelligence: decorative market chart (for looks only) ----------
-     Rising 3D gold towers linked by a glowing line, no numbers or axes —
+     Rising 3D gold towers linked by a glowing line, no numbers or axes -
      a markets motif, not real data. Paused off-screen / hidden; static if reduced. */
   const chart = document.querySelector(".market .chart");
   if (chart && chart.getContext && chart.parentElement) {
@@ -534,7 +534,7 @@
     [...manifesto.childNodes].forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
-        // split on ordinary whitespace only, so &nbsp; keeps "care —" together
+        // split on ordinary whitespace only, so &nbsp; keeps "care -" together
         node.textContent.split(/([ \t\r\n]+)/).forEach((tok) => {
           if (!tok) return;
           if (/^[ \t\r\n]+$/.test(tok)) { frag.append(tok); return; }
@@ -592,7 +592,7 @@
   if (finePointer && !prefersReduced) {
     document.querySelectorAll(".service, .focus-card, .stage__card, .tenet, .step").forEach((card) => {
       const big = card.classList.contains("service");
-      // tenets and steps are open text, not solid cards — tilt them more gently
+      // tenets and steps are open text, not solid cards, tilt them more gently
       const soft = card.classList.contains("tenet") || card.classList.contains("step");
       const max = big ? 5 : soft ? 3.5 : 7, lift = big ? -6 : soft ? -3 : -4;
       card.addEventListener("pointermove", (e) => {
@@ -699,7 +699,7 @@
       g.strokeStyle = "rgba(232, 206, 143, 0.22)"; g.lineWidth = 1; g.stroke();
 
       // land dots, bucketed by depth so we set fillStyle only a few times
-      // (same maths as view(), inlined — this runs for ~3,000 points a frame)
+      // (same maths as view(), inlined, this runs for ~3,000 points a frame)
       const buckets = [[], [], [], [], [], []];
       const cl = Math.cos(lon0 * RAD), sl = Math.sin(lon0 * RAD);
       const ct = Math.cos(lat0 * RAD), st = Math.sin(lat0 * RAD);
@@ -1058,7 +1058,7 @@
   }
 
   /* ---------- Vera: guided concierge ----------
-     A scripted concierge — no server, no keys, nothing stored. Her answers are
+     A scripted concierge, no server, no keys, nothing stored. Her answers are
      drawn from the content already on this page, and every path leads gently to
      a private enquiry. Built as a shell so a real AI backend can be added later. */
   const veraRoot = document.querySelector(".vera-root");
@@ -1224,7 +1224,7 @@
         const r = document.querySelector('input[name="interest"][value="' + lastInterest + '"]');
         if (r) r.checked = true;
       }
-      // Land on the form card itself — on phones it sits well below the section's intro.
+      // Land on the form card itself, on phones it sits well below the section's intro.
       const target = document.querySelector(".contact__formwrap") || contact;
       const y = target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 20;
       window.scrollTo({ top: y, behavior: prefersReduced ? "auto" : "smooth" });
