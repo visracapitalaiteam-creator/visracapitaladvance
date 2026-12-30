@@ -6,3 +6,6 @@ Desktop.ini
 # Editors
 .vscode/
 .idea/
+
+# The collected website, rebuilt each time
+_site/
