@@ -561,6 +561,15 @@
 
   /* ---------- hero medallion: 3D lean + layered parallax + gleam ---------- */
   const medal = document.querySelector(".medallion");
+  if (medal && hero && !prefersReduced) {
+    let turning = false;
+    const turn = () => {
+      turning = false;
+      const gone = window.scrollY / Math.max(1, hero.offsetHeight);
+      if (gone <= 1.1) medal.style.setProperty("--turn", `${(gone * 70).toFixed(2)}deg`);
+    };
+    window.addEventListener("scroll", () => { if (!turning) { turning = true; requestAnimationFrame(turn); } }, { passive: true });
+  }
 
 
   if (medal && hero && finePointer && !prefersReduced) {

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
-  <script src="frame-guard.js?v=202612211357"></script>
+  <script src="frame-guard.js?v=202612301652"></script>
   <meta name="description" content="Visra Capital Group — an AI-driven private equity and wealth management firm structured in the UAE, dedicated to building enduring wealth for high-net-worth individuals and family offices." />
   <meta name="theme-color" content="#09090B" />
   <meta name="designer" content="Fahad Iftikhar" />
@@ -49,7 +49,7 @@
   <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=202612211357" />
+  <link rel="stylesheet" href="styles.css?v=202612301652" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -126,29 +126,24 @@
           <!-- Layers sit at different depths; JS tilts the whole piece and shifts each layer. -->
           <div class="medallion">
             <div class="medallion__glow" data-depth="-0.6"></div>
-            <svg class="medallion__rings medallion__rings--1" data-depth="-1" viewBox="0 0 400 400" fill="none">
-              <circle class="ring ring--outer" cx="200" cy="200" r="188" fill="none" />
-              <!-- fine tick marks, like a watch bezel -->
-              <circle class="ring ring--ticks" cx="200" cy="200" r="177" fill="none" />
-              <circle class="ring ring--scan"  cx="200" cy="200" r="188" fill="none" />
-            </svg>
-            <svg class="medallion__rings medallion__rings--2" data-depth="-0.45" viewBox="0 0 400 400" fill="none">
-              <circle class="ring ring--mid"   cx="200" cy="200" r="150" fill="none" />
-              <circle class="ring ring--scan2" cx="200" cy="200" r="150" fill="none" />
-              <!-- two points orbiting opposite each other -->
-              <g class="ring-orbit">
-                <circle cx="350" cy="200" r="3" />
-                <circle cx="50"  cy="200" r="2" />
+            <!-- outer dial: turns with the scroll -->
+            <svg class="medallion__rings medallion__rings--1" data-depth="-1" viewBox="0 0 600 600" fill="none">
+              <g class="dial">
+                <circle class="dial__line" cx="300" cy="300" r="292" />
+                <circle class="dial__minor" cx="300" cy="300" r="283" pathLength="360" />
+                <circle class="dial__major" cx="300" cy="300" r="278" pathLength="360" />
               </g>
             </svg>
+            <!-- inner track: broken arcs with one slow light running along it -->
+            <svg class="medallion__rings medallion__rings--2" data-depth="-0.45" viewBox="0 0 600 600" fill="none">
+              <g class="dial dial--counter">
+                <circle class="dial__arcs" cx="300" cy="300" r="238" pathLength="360" />
+              </g>
+              <circle class="dial__light" cx="300" cy="300" r="238" pathLength="360" />
+            </svg>
             <!-- the frame travels with the logo, so the two always stay centred on each other -->
-            <svg class="medallion__rings medallion__rings--3" data-depth="0.9" viewBox="0 0 400 400" fill="none">
+            <svg class="medallion__rings medallion__rings--3" data-depth="0.9" viewBox="0 0 600 600" fill="none">
               <defs>
-                <radialGradient id="emblem-disc" cx="50%" cy="42%" r="60%">
-                  <stop offset="0" stop-color="#3a2f1a" stop-opacity="0.75" />
-                  <stop offset="0.6" stop-color="#15120c" stop-opacity="0.7" />
-                  <stop offset="1" stop-color="#09090b" stop-opacity="0.55" />
-                </radialGradient>
                 <linearGradient id="emblem-gold" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#f3e2b0" />
                   <stop offset="0.35" stop-color="#c9a25a" />
@@ -156,9 +151,9 @@
                   <stop offset="1" stop-color="#e8ce8f" />
                 </linearGradient>
               </defs>
-              <circle class="ring-disc" cx="200" cy="200" r="118" fill="url(#emblem-disc)" />
-              <circle class="ring ring--frame" cx="200" cy="200" r="118" fill="none" stroke="url(#emblem-gold)" />
-              <circle class="ring ring--inner" cx="200" cy="200" r="109" fill="none" />
+              <circle class="dial__frame" cx="300" cy="300" r="186" stroke="url(#emblem-gold)" />
+              <circle class="dial__hair" cx="300" cy="300" r="178" />
+              <path class="dial__marks" d="M300 104v20M300 476v20M104 300h20M476 300h20" />
             </svg>
             <div class="medallion__mark" data-depth="0.9">
               <!-- The monogram, shown flat, with a gleam layer shaped to it -->
@@ -871,6 +866,6 @@
   </div>
 
 
-  <script src="script.js?v=202612211357"></script>
+  <script src="script.js?v=202612301652"></script>
 </body>
 </html>

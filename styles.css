@@ -2727,3 +2727,160 @@ main > .sep.is-in { opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track, .skyline__lights rect { animation: none; }
 }
+
+/* =========================================================
+   Precision look: opening screen and services
+   Fine lines, crisp corners, light used like a pointer.
+   ========================================================= */
+
+/* ---- menu bar, so it belongs with the screen below it */
+.nav__cta, .nav__glider { border-radius: 3px !important; }
+
+/* ---- shared by both areas: small labels lose the wide capitals, corners are crisp */
+.hero .eyebrow, .services .eyebrow {
+  text-transform: none; letter-spacing: 0.01em; font-size: 0.86rem; font-weight: 500; gap: 0.7rem; color: var(--gold-lt);
+}
+.hero .eyebrow__line, .services .eyebrow__line { width: 6px; height: 6px; background: var(--gold); opacity: 1; }
+.services .eyebrow--center .eyebrow__line:last-child { display: none; }
+.hero .btn { border-radius: 3px; padding: 1.05rem 1.6rem; }
+.hero .btn--primary { background: #ecd9a4; box-shadow: none; }
+.hero .btn--primary:hover { background: #f7e9c3; box-shadow: none; transform: none; }
+.hero .btn--ghost:hover { transform: none; }
+
+/* faint construction lines on the page's own four-column measure */
+.hero::before, .services::before {
+  content: ""; position: absolute; inset-block: 0; left: 50%; z-index: 0; pointer-events: none;
+  width: min(calc(100% - 2 * clamp(1.25rem, 4vw, 2.5rem)), calc(var(--wrap) - 5rem));
+  transform: translateX(-50%);
+  --rule: linear-gradient(rgba(232, 206, 143, 0.08), rgba(232, 206, 143, 0.08));
+  background: var(--rule) 0 0 / 1px 100% no-repeat, var(--rule) 100% 0 / 1px 100% no-repeat;
+}
+/* the quarter lines stand clear of the centred heading; the middle one would cut through it */
+.services::before {
+  background:
+    var(--rule) 0 0 / 1px 100% no-repeat, var(--rule) 25% 0 / 1px 100% no-repeat,
+    var(--rule) 75% 0 / 1px 100% no-repeat, var(--rule) 100% 0 / 1px 100% no-repeat;
+}
+@media (max-width: 1000px) { .services::before { background: var(--rule) 0 0 / 1px 100% no-repeat, var(--rule) 100% 0 / 1px 100% no-repeat; } }
+.services { position: relative; }
+.services > .wrap { position: relative; z-index: 1; }
+
+/* ---- opening screen */
+.hero__glow {
+  opacity: 1;
+  background: linear-gradient(200deg, rgba(201, 162, 90, 0.11), transparent 42%);
+}
+.hero__net { opacity: 0.55; }
+.hero__title { font-size: clamp(3.1rem, 7.2vw, 6rem); line-height: 0.98; letter-spacing: -0.018em; }
+.hero__lead { margin-top: 2rem; }
+
+/* three plain statements on a ruled line */
+.hero__trust {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem;
+  max-width: 34rem; margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid var(--line);
+  text-transform: none; letter-spacing: 0; font-size: 0.86rem; color: var(--muted);
+}
+.hero__trust span:nth-child(even) { display: none; }
+
+/* the instrument */
+.medallion { width: min(116%, 600px); --turn: 0deg; }
+.hero__visual { margin-inline-end: -6%; }
+.hero__visual::before, .hero__visual::after {   /* axes through the dial's centre, running off the page */
+  content: ""; position: absolute; left: 50%; top: 50%; pointer-events: none;
+}
+.hero__visual::before {
+  width: 200vw; height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent 32%, rgba(232, 206, 143, 0.22) 44% 56%, rgba(232, 206, 143, 0.12) 72%, transparent);
+}
+.hero__visual::after {
+  width: 1px; height: 200vh; transform: translateY(-50%);
+  background: linear-gradient(180deg, transparent 12%, rgba(232, 206, 143, 0.2) 40% 60%, transparent 88%);
+}
+.medallion__glow { inset: 18%; background: radial-gradient(circle, rgba(9, 9, 11, 0.96) 52%, rgba(9, 9, 11, 0.7) 62%, transparent 71%); }
+.medallion__mark { width: 37%; }
+.medallion__logo { filter: drop-shadow(0 0 22px rgba(232, 206, 143, 0.22)); }
+.dial { transform-box: view-box; transform-origin: center; transform: rotate(var(--turn)); }
+.dial--counter { transform: rotate(calc(var(--turn) * -1.6)); }
+.dial__line { stroke: rgba(232, 206, 143, 0.2); stroke-width: 1; }
+.dial__minor { stroke: rgba(232, 206, 143, 0.42); stroke-width: 8; stroke-dasharray: 0.18 1.82; }   /* 180 fine ticks */
+.dial__major { stroke: var(--gold-lt); stroke-width: 18; stroke-dasharray: 0.3 29.7; }               /* 12 long ones */
+.dial__arcs { stroke: rgba(232, 206, 143, 0.3); stroke-width: 1; stroke-dasharray: 78 12 40 6 104 12 84 24; }
+.dial__light {
+  stroke: #fff3d0; stroke-width: 2; stroke-dasharray: 16 344;
+  transform-box: view-box; transform-origin: center; animation: spin 36s linear infinite;
+}
+.dial__frame { stroke-width: 1.4; }
+.dial__hair { stroke: rgba(232, 206, 143, 0.14); stroke-width: 1; }
+.dial__marks { stroke: var(--gold-lt); stroke-width: 1.4; }
+
+/* the strip of credentials reads as one ruled line of text */
+.marquee { opacity: 1; }
+.marquee__track span:not(.marquee__dot) { text-transform: none; letter-spacing: 0; font-size: 0.92rem; }
+.marquee__dot { width: 5px; height: 5px; border-radius: 0; }
+
+/* ---- services: one panel of four, joined on shared hairlines */
+.services { background: linear-gradient(180deg, #0b0b0e, #0d0d11 60%, #0a0a0c); }
+.services .section-title { letter-spacing: -0.012em; }
+.service {
+  --card-bg: linear-gradient(160deg, #15151b, #0e0e12 55%);
+  --ring: rgba(232, 206, 143, 0.17);
+  border-radius: 2px;
+}
+.service:hover { transform: none; box-shadow: none; }
+.service::before {   /* the line of light along the top edge */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; z-index: 2;
+  background: linear-gradient(90deg, #fff3d0, var(--gold) 40%, transparent 85%);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.4s var(--ease) 0.25s;
+}
+[dir="rtl"] .service::before { transform-origin: right; background: linear-gradient(270deg, #fff3d0, var(--gold) 40%, transparent 85%); }
+.service.is-visible::before { transform: scaleX(0.45); }
+.service.is-visible.is-settled::before { transition: transform 0.7s var(--ease); }
+.service.is-visible.is-settled:hover::before { transform: scaleX(1); }
+
+.service__glyph { width: auto; height: auto; border: 0; background: none; border-radius: 0; }
+.service__glyph svg { width: 30px; height: 30px; }
+.service__glyph svg * { stroke-width: 1.15; }
+.service__head { margin-bottom: clamp(2rem, 4vw, 3.4rem); }
+.service__kicker { text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--gold-lt); }
+.service__title { font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -0.01em; }
+.service > .service__numeral {
+  top: clamp(1.7rem, 3.3vw, 2.8rem); right: clamp(1.9rem, 3.5vw, 3rem);
+  font-size: 1.5rem; line-height: 1.2; color: var(--muted-2); -webkit-text-stroke: 0; translate: none;
+}
+[dir="rtl"] .service > .service__numeral { right: auto; left: clamp(1.9rem, 3.5vw, 3rem); }
+.service:hover > .service__numeral { color: var(--gold-lt); transform: none; }
+.service__list { gap: 0; margin-top: 2.2rem; }
+.service__list li, .service__list li:first-child { padding-block: 0.85rem; border-top: 1px solid rgba(232, 206, 143, 0.1); }
+.tick, .tick::after { border-radius: 0; }
+.tick { width: 5px; height: 5px; background: var(--gold); border: 0; }
+.tick::after { display: none; }
+
+@media (min-width: 1101px) {
+  .service-grid { gap: 0; }
+  .service-grid > .service:nth-child(even) { margin-inline-start: -1px; }
+  .service-grid > .service:nth-child(n + 3) { margin-top: -1px; }
+  .service__title { min-height: 0; }
+  .service__desc { min-height: 5.3em; }
+}
+[dir="rtl"] .hero__title { font-size: clamp(2.6rem, 5.6vw, 4.7rem); }   /* Arabic letters are wider: keeps it to two lines */
+@media (max-width: 1000px) {
+  .medallion { width: min(100%, 420px); }
+  .hero__visual { margin-inline: auto; }
+  .hero__visual::after { height: 118%; }   /* the upright axis stops at the dial, clear of the text */
+}
+@media (max-width: 760px) {
+  .medallion { width: min(66%, 260px); }
+  .hero { padding-top: 1.6rem; }
+  .hero__title { font-size: clamp(2.7rem, 12.4vw, 3.8rem); }
+  .hero__lead { margin-top: 1.1rem; line-height: 1.62; }
+  .hero__actions { margin-top: 1.4rem; }
+  .hero .eyebrow { margin-bottom: 0.8rem; }
+  .hero__trust { grid-template-columns: 1fr; gap: 0.35rem; }
+  .hero .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial__light { animation: none; }
+  .service::before { transition: none; }
+}
+@media print { .hero::before, .services::before, .service::before, .hero__visual { display: none !important; } }
