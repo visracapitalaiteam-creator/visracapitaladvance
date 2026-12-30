@@ -2939,8 +2939,19 @@ main > .sep.is-in { opacity: 0.4; }
   .hero__visual::after { height: 118%; }   /* the upright axis stops at the dial, clear of the text */
 }
 @media (max-width: 760px) {
-  .medallion { width: min(66%, 260px); }
-  .hero { padding-top: 1.6rem; }
+  .medallion { width: min(72%, 285px); }
+  .hero { padding-top: 1rem; }
+  .hero__grid { gap: 0.7rem; }
+  /* the dial is drawn at well under half size here, so its lines are made heavier and its ticks fewer:
+     otherwise they thin out to a blur and it no longer reads as an instrument */
+  .dial__line, .dial__hair { stroke-width: 2; }
+  .dial__line { stroke: rgba(232, 206, 143, 0.34); }
+  .dial__minor { stroke: rgba(232, 206, 143, 0.7); stroke-width: 13; stroke-dasharray: 0.45 4.55; }
+  .dial__major { stroke-width: 28; stroke-dasharray: 0.75 29.25; }
+  .dial__arcs { stroke: rgba(232, 206, 143, 0.55); stroke-width: 2.4; }
+  .dial__light { stroke-width: 5; }
+  .dial__frame { stroke-width: 3; }
+  .dial__marks { stroke-width: 3.4; }
   .hero__title { font-size: clamp(2.7rem, 12.4vw, 3.8rem); }
   .hero__lead { margin-top: 1.1rem; line-height: 1.62; }
   .hero__actions { margin-top: 1.4rem; }
