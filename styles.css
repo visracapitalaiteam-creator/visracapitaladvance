@@ -2788,17 +2788,13 @@ main > .sep.is-in { opacity: 0.4; }
 /* the instrument */
 .medallion { width: min(116%, 600px); --turn: 0deg; }
 .hero__visual { margin-inline-end: -6%; }
-.hero__visual::before, .hero__visual::after {   /* axes through the dial's centre, running off the page */
-  content: ""; position: absolute; left: 50%; top: 50%; pointer-events: none;
+/* short guide lines that start at the dial's edge and fade out: nothing crosses the logo */
+.medallion::before, .medallion::after {
+  content: ""; position: absolute; left: 50%; top: 50%; pointer-events: none; transform: translate(-50%, -50%);
+  --guide: transparent 0, rgba(232, 206, 143, 0.34) 12%, transparent 12% 88%, rgba(232, 206, 143, 0.34) 88%, transparent 100%;
 }
-.hero__visual::before {
-  width: 200vw; height: 1px; transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent 32%, rgba(232, 206, 143, 0.22) 44% 56%, rgba(232, 206, 143, 0.12) 72%, transparent);
-}
-.hero__visual::after {
-  width: 1px; height: 200vh; transform: translateY(-50%);
-  background: linear-gradient(180deg, transparent 12%, rgba(232, 206, 143, 0.2) 40% 60%, transparent 88%);
-}
+.medallion::before { width: 128%; height: 1px; background: linear-gradient(90deg, var(--guide)); }
+.medallion::after { width: 1px; height: 128%; background: linear-gradient(180deg, var(--guide)); }
 .medallion__glow { inset: 18%; background: radial-gradient(circle, rgba(9, 9, 11, 0.96) 52%, rgba(9, 9, 11, 0.7) 62%, transparent 71%); }
 .medallion__mark { width: 37%; }
 .medallion__logo { filter: drop-shadow(0 0 22px rgba(232, 206, 143, 0.22)); }
@@ -2936,7 +2932,7 @@ main > .sep.is-in { opacity: 0.4; }
   .services::before { background: var(--rule) 0 0 / 1px 100% no-repeat, var(--rule) 100% 0 / 1px 100% no-repeat; }
   .medallion { width: min(100%, 420px); }
   .hero__visual { margin-inline: auto; }
-  .hero__visual::after { height: 118%; }   /* the upright axis stops at the dial, clear of the text */
+  .medallion::after { display: none; }   /* the text sits right under the dial here */
 }
 @media (max-width: 760px) {
   .medallion { width: min(72%, 285px); }
